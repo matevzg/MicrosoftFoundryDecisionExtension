@@ -1,0 +1,50 @@
+{
+  "id": "microsoft-foundry-decisions",
+  "name": "Microsoft Foundry Decisions",
+  "description": "OpenClaw Decision provider for Microsoft Foundry GPT-6 Luna.",
+  "categories": ["models"],
+  "activation": { "onStartup": true },
+  "enabledByDefault": true,
+  "providers": ["microsoft-foundry-decisions"],
+  "contracts": {
+    "decisionProviders": ["microsoft-foundry-decisions"]
+  },
+  "modelCatalog": {
+    "providers": {
+      "microsoft-foundry-decisions": {
+        "api": "openai-responses",
+        "models": [
+          {
+            "id": "gpt-6-luna",
+            "name": "GPT-6 Luna (Foundry Decisions)",
+            "input": ["text"],
+            "inference": {
+              "chat": false,
+              "decision": {
+                "protocol": "microsoft-foundry-decisions",
+                "input": ["text"],
+                "reasoning": { "modes": ["auto"] },
+                "questions": {
+                  "boolean": { "probabilities": "boolean", "abstention": false },
+                  "choice": {
+                    "probabilities": "categorical",
+                    "abstention": false,
+                    "minOptions": 2
+                  },
+                  "score": { "probabilities": "categorical", "abstention": false }
+                },
+                "confidence": "provider-specific",
+                "limits": { "maxQuestions": 400 }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
